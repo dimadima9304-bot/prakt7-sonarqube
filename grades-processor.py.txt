@@ -1,0 +1,38 @@
+# Виправлений варіант програми (без Code Smells)
+
+EXCELLENT_THRESHOLD = 90
+FAILED_THRESHOLD = 60
+
+def calculate_average(grades):
+    if not grades:
+        return 0
+    return sum(grades) / len(grades)
+
+def count_excellent(grades):
+    return sum(1 for grade in grades if grade >= EXCELLENT_THRESHOLD)
+
+def count_failed(grades):
+    return sum(1 for grade in grades if grade < FAILED_THRESHOLD)
+
+def print_student_results(student_names, grades):
+    for name, grade in zip(student_names, grades):
+        print(f"Студент {name} отримав оцінку {grade}")
+
+def process_grades(student_names, grades):
+    # Невикористаний параметр прибрано, функціонал розділено на маленькі функції
+    print_student_results(student_names, grades)
+    
+    average = calculate_average(grades)
+    excellent_count = count_excellent(grades)
+    failed_count = count_failed(grades)
+    
+    print(f"Середній бал: {average}")
+    print(f"Кількість відмінників: {excellent_count}")
+    print(f"Кількість академічних заборгованостей: {failed_count}")
+    
+    return average
+
+if name == "main":
+    names = ["Анна", "Богдан", "Віктор", "Ганна"]
+    scores = [95, 58, 82, 91]
+    process_grades(names, scores)

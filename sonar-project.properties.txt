@@ -1,0 +1,3 @@
+sonar.projectKey=variant-2-grades
+sonar.projectName=Praktichna 7 - Grades
+sonar.sources=.
